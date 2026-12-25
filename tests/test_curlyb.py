@@ -72,6 +72,22 @@ class CurlyBTests(unittest.TestCase):
             run(source)
         self.assertEqual(output.getvalue(), "two\n")
 
+    def test_python_elif_syntax(self):
+        output = io.StringIO()
+        source = (
+            "value = 2;\n"
+            "if (value == 1) {\n"
+            "    print('one');\n"
+            "} elif (value == 2) {\n"
+            "    print('two');\n"
+            "} else {\n"
+            "    print('other');\n"
+            "}\n"
+        )
+        with contextlib.redirect_stdout(output):
+            run(source)
+        self.assertEqual(output.getvalue(), "two\n")
+
     def test_curlyb_import_is_removed_and_translation_is_python(self):
         translated = translate("import curlyb\nint value = 1;\n")
         self.assertNotIn("import curlyb", translated)
