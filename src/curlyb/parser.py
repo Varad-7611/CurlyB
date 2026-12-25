@@ -20,7 +20,7 @@ class Program:
     statements: list[Statement]
 
 
-_BLOCK_WORDS = {"if", "else", "for", "while"}
+_BLOCK_WORDS = {"if", "elif", "else", "for", "while"}
 
 
 class Parser:
