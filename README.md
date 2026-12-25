@@ -1,41 +1,36 @@
 # CurlyB
 
-CurlyB is a small Python-powered language prototype. It accepts Python-style
-expressions and statements while requiring semicolons on statements and curly
-braces around `if`, `else if`, `else`, `for`, and `while` blocks. The runtime
-validates CurlyB source, translates it to Python, and executes the translation.
+**CurlyB** is a Python-powered programming language that combines Python-style expressions with mandatory curly braces `{}` and semicolons `;`.
 
-## Installation
+It validates CurlyB syntax, translates the code into Python, and executes it through its runtime.
 
-Install the published package with:
+## ✨ Features
 
-```console
+- Python-style expressions and operators.
+- Mandatory curly braces `{}` for code blocks.
+- Mandatory semicolons `;` after statements.
+- Typed variables: `int`, `float`, `str`, `bool`.
+- Dynamic variable declarations.
+- Conditional statements: `if`, `else if`, `else`.
+- Loops: `for` and `while`.
+- Syntax validation with line-specific errors.
+- Python-powered execution engine.
+
+## 📦 Installation
+
+Install CurlyB using pip:
+
+```bash
 pip install curlyb
 ```
 
-To work from a source checkout:
+## 🚀 Getting Started
 
-```console
-python -m pip install .
-```
+### 1. Create a file
 
-## Import and source file
+Create a file named `file.py`.
 
-CurlyB programs use the required `.py` extension (usually `main.py`). Start a
-program with `import curlyb`, as shown below. When run by the CurlyB CLI this
-line is treated as a language/runtime directive and removed from the generated
-Python; it does not try to import a second copy of the package.
-
-## Syntax
-
-- End every ordinary statement with `;`.
-- Wrap conditional and loop bodies in matching `{` and `}`.
-- Use `else if` for an additional condition.
-- Use `int`, `float`, `str`, or `bool` for checked typed declarations; these
-  require an initializer. `float` declarations accept integers and convert
-  them to floats.
-- Assignment without a type is dynamic.
-- Expressions use Python operators, built-ins, and literals.
+### 2. Write CurlyB code
 
 ```python
 import curlyb
@@ -55,82 +50,110 @@ for(i in range(1, 5)){
 }
 ```
 
-The complete sample is in [examples/main.py](examples/main.py).
+### 3. Run your CurlyB program
 
-## Running programs
-
-The recommended command is:
-
-```console
-python -m curlyb main.py
+```bash
+curlyb file.py
 ```
 
-After installation, the equivalent console command is:
+### 4. Expected output
 
-```console
-curlyb main.py
+```text
+A is smaller
+1
+2
+3
+4
 ```
 
-`python main.py` cannot execute a file containing CurlyB-only syntax. The
-standard Python interpreter parses the entire file before it can execute
-`import curlyb`, and importing a package cannot change that parser. To use the
-`python -m curlyb` command, install CurlyB in the active Python environment
-first.
+**Note:** CurlyB source files use the `.py` extension but contain custom syntax. Execute them using `curlyb file.py`, not `python file.py`.
 
-### VS Code diagnostics
+## 📝 Syntax Examples
 
-Pylance treats `.py` files as Python, so it reports CurlyB braces and
-semicolons as Python syntax errors even though the CurlyB runtime accepts
-them. This workspace suppresses Pylance diagnostics for `examples/main.py`
-using `python.analysis.ignore` in `.vscode/settings.json`; diagnostics remain
-enabled for other files. For a CurlyB source file at a different path, add its
-workspace-relative path to that setting in your VS Code workspace.
+### Variables
 
-## Errors and security
+```python
+int age = 21;
+float price = 99.50;
+str name = "Varad";
+bool is_active = True;
 
-Syntax and runtime errors include their CurlyB source line. For example, a
-missing semicolon is reported as:
+score = 100;
+```
+
+### If-Else
+
+```python
+int age = 21;
+
+if(age >= 18){
+    print("Eligible");
+}
+else{
+    print("Not eligible");
+}
+```
+
+### For Loop
+
+```python
+for(i in range(1, 6)){
+    print(i);
+}
+```
+
+### While Loop
+
+```python
+int count = 0;
+
+while(count < 5){
+    print(count);
+    count = count + 1;
+}
+```
+
+## ⚠️ Syntax Rules
+
+| Rule | Description |
+|---|---|
+| Semicolons | Every ordinary statement must end with `;` |
+| Curly braces | Required for conditional and loop blocks |
+| Typed variables | Support `int`, `float`, `str`, and `bool` |
+| Dynamic variables | Type declaration is optional |
+| Expressions | Use supported Python-style expressions |
+
+## ❌ Error Handling
+
+CurlyB detects syntax errors such as missing semicolons and unmatched braces.
+
+Example:
+
+```python
+int a = 10
+```
+
+Output:
 
 ```text
 CurlyB SyntaxError:
 Line 1: Missing semicolon (;)
 ```
 
-CurlyB is a translator and executor, not a security sandbox. Running a program
-executes Python code with the permissions of the current user. Do not execute
-untrusted CurlyB source.
+## 🔐 Security
 
-## Tests
+CurlyB translates and executes Python code. It is not a security sandbox. Only execute CurlyB programs you trust.
 
-From the project root, run:
+## 👨‍💻 Author
 
-```console
-python -m unittest discover -s tests -v
-```
+**Varad Gotkhindikar**
 
-## Publishing to PyPI
+GitHub: [Varad-7611](https://github.com/Varad-7611)
 
-The package metadata (including author `Varad Gotkhindikar`) is in
-`pyproject.toml`; `setup.py` is included for setuptools compatibility.
+## 📄 License
 
-1. Update the version in `pyproject.toml` and verify the package name is
-   available on PyPI. The PyPI account must be authorized to publish the
-   `curlyb` project.
-2. Install the publishing tools in an isolated environment:
+MIT License.
 
-   ```console
-   python -m pip install build twine
-   ```
+---
 
-3. Build and validate the distributions:
-
-   ```console
-   python -m build
-   python -m twine check dist/*
-   ```
-
-4. Upload using a configured PyPI API token:
-
-   ```console
-   python -m twine upload dist/*
-   ```
+**CurlyB – Python-powered programming with curly braces and semicolons.**
