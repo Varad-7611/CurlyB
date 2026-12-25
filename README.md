@@ -10,7 +10,7 @@ validates CurlyB source, translates it to Python, and executes the translation.
 Install the published package with:
 
 ```console
-python -m pip install curlyb
+pip install curlyb
 ```
 
 To work from a source checkout:
