@@ -134,6 +134,3 @@ The package metadata (including author `Varad Gotkhindikar`) is in
    ```console
    python -m twine upload dist/*
    ```
-
-Keep API tokens out of source control. Publishing requires a PyPI account and
-the corresponding project permissions.
