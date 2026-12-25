@@ -54,7 +54,7 @@ def _emit_statements(
 
 def _translate_header(statement: Statement) -> str:
     header = statement.text
-    match = re.match(r"^(else\s+if|if|else|for|while)\b(.*)$", header, re.DOTALL)
+    match = re.match(r"^(else\s+if|elif|if|else|for|while)\b(.*)$", header, re.DOTALL)
     if match is None:
         raise CurlyBSyntaxError(statement.line, "Invalid block syntax")
     keyword, remainder = match.groups()
